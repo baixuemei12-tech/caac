@@ -1,0 +1,38 @@
+{
+  "unpinnedTestContent": [
+    {
+      "cid": "QmNjmZk3hzeW5juz3evYLFGxCYjv7tqbtxyonEM6bg3QtK",
+      "status": 200
+    },
+    {
+      "cid": "QmSxHH7QUTY4Lw2Ls8xdUfYycetE9F4i3YuLugDu22HUuB",
+      "status": 200
+    },
+    {
+      "cid": "QmUqaBkcW2wL4MJKB5T36oJ3ymg5Mk7QjpajByJHX77m6V",
+      "status": 200
+    },
+    {
+      "cid": "QmVn1Ypk6gaTGb3WbqbWm9GGfue1wrtQqJDKnEYfkKXgJx",
+      "status": 200
+    },
+    {
+      "cid": "QmW3JaYpS9N8z2T8heEMhCQkC9uiC5T8LERNx3Bmhary45",
+      "status": 200
+    },
+    {
+      "cid": "QmWJFJ9n3njhoqgMT4baMZux7zHUyrqsa86Ct5HnaxrwNt",
+      "status": 200
+    },
+    {
+      "cid": "QmWyzBjuvtaMWhiCKTkt1RzPXPUrYhyMjCBRXEcSEPw8AG",
+      "status": 200
+    },
+    {
+      "cid": "QmapKQGQwb91My4y67EboyPMmAuizUY1bYn82RbGSc5ZRK",
+      "status": 200
+    }
+  ],
+  "garbageCollection": "not run; original pins preserved",
+  "remainingData": "backend has no API for encryption key, test biography, message or immutable audit removal"
+}

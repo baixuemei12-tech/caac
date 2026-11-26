@@ -1,0 +1,78 @@
+/* Semantic design tokens. Both themes use the same component and layout rules. */
+:root {
+  color-scheme: light;
+  --sans: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;
+  --mono: 'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
+  --bg: #f3f5f8;
+  --bg2: #ffffff;
+  --bg3: #eef2f7;
+  --text: #172b43;
+  --text1: var(--text);
+  --text2: #52647a;
+  --text3: #65758a;
+  --border: #dce3ec;
+  --border-hi: #bac8db;
+  --accent: #285cb8;
+  --accent2: #edf3ff;
+  --accent-line: #acc5f1;
+  --on-accent: #ffffff;
+  --green: #14764f;
+  --green2: #e8f6ee;
+  --red: #bd3543;
+  --red2: #fff0f1;
+  --amber: #946000;
+  --amber2: #fff6df;
+  --teal: #147887;
+  --purple: #6c54a3;
+  --r: 12px;
+  --radius-control: 7px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --control-height: 42px;
+  --sidebar-width: 236px;
+  --topbar-height: 68px;
+  --panel-shadow: 0 2px 8px rgb(23 43 67 / 4%);
+  --focus-ring: 0 0 0 3px rgb(40 92 184 / 20%);
+  --motion-fast: 160ms;
+}
+[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #101923;
+  --bg2: #172331;
+  --bg3: #1e2c3c;
+  --text: #e5edf6;
+  --text2: #b3c2d3;
+  --text3: #9aaec5;
+  --border: #2c3d51;
+  --border-hi: #49607c;
+  --accent: #a5c6ff;
+  --accent2: #223852;
+  --accent-line: #496b9a;
+  --on-accent: #10223e;
+  --green: #7bd8ae;
+  --green2: #183c32;
+  --red: #ffadb5;
+  --red2: #452733;
+  --amber: #f4ce7e;
+  --amber2: #3f3523;
+  --teal: #7dd6df;
+  --purple: #c1a9f4;
+  --panel-shadow: none;
+}
+/* Retain the existing optional cyber display preference without ambient animation. */
+[data-visual-mode='cyber'] {
+  --accent: #7de3ef;
+  --accent2: #173840;
+  --accent-line: #397580;
+  --on-accent: #102a32;
+}
+[data-visual-mode='cyber'][data-theme='light'] {
+  --accent: #096878;
+  --accent2: #e4f4f6;
+  --on-accent: #fff;
+}

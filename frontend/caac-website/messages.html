@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>情境自适应的人因数据使用控制系统 — 消息</title>
+</head>
+<body class="space-page msg-space">
+
+<a class="caac-skip" href="#caac-main">跳转至主要内容</a>
+<div class="msg-app" id="caac-main" role="main">
+  <header >
+    <div class="logo">
+      <div>
+        <h1 >Messages</h1>
+        <p>Direct messages with admin</p>
+      </div>
+    </div>
+    <div class="hdr-links">
+      <a href="index.html">Dashboard</a>
+    </div>
+  </header>
+
+  <div class="msg-card">
+    <div class="msg-header">
+      <h2>Admin channel</h2>
+      <div class="msg-status">
+        <span id="adminDot" style="display:inline-block;width:8px;height:8px;background:var(--text3);opacity:.4"></span>
+        <span id="adminStatusText">checking...</span>
+      </div>
+    </div>
+    <div class="msg-area" id="msgArea">
+      <div class="msg-empty">Loading messages...</div>
+    </div>
+    <div class="msg-input-row">
+      <input type="text" id="msgInput" placeholder="Type a message..." autocomplete="off" onkeydown="if(event.key==='Enter')sendMsg()">
+      <button onclick="sendMsg()">Send</button>
+    </div>
+  </div>
+</div>
+
+<script type="module" src="/src/entries/messages.js"></script>
+</body>
+</html>

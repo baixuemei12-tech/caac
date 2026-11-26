@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>情境自适应的人因数据使用控制系统 · 设计系统</title>
+</head>
+<body class="space-page gallery-page">
+<a class="caac-skip" href="#qa-main">跳转至主要内容</a>
+<main class="qa-wrap" id="qa-main" role="main">
+  <header>
+    <div class="logo"><div><h1>设计系统</h1><p>全站共用的颜色、排版、控件和反馈。以下内容为组件示例，不代表业务数据。</p></div></div>
+  </header>
+  <div class="qa-row">
+    <button class="btn-secondary" type="button" onclick="setTheme('light')">浅色主题</button>
+    <button class="btn-secondary" type="button" onclick="setTheme('dark')">深色主题</button>
+    <button class="btn-secondary" type="button" onclick="setVisualMode('cyber')">Cyber 配色</button>
+    <button class="btn-secondary" type="button" onclick="setVisualMode('standard')">标准配色</button>
+    <button class="btn-secondary" type="button" onclick="setPerfMode('lite')">轻量模式</button>
+    <button class="btn-secondary" type="button" onclick="setPerfMode('full')">完整模式</button>
+  </div>
+  <h2 class="qa-sec">语义颜色</h2>
+  <p class="qa-note">颜色根据主题自动切换，状态同时通过文字说明。</p>
+  <div class="token-grid">
+    <div class="token-swatch"><span style="background:var(--accent)"></span><b>Primary</b><small>主要操作</small></div>
+    <div class="token-swatch"><span style="background:var(--bg2);border:1px solid var(--border)"></span><b>Surface</b><small>内容表面</small></div>
+    <div class="token-swatch"><span style="background:var(--text)"></span><b>Text</b><small>正文文字</small></div>
+    <div class="token-swatch"><span style="background:var(--green)"></span><b>Success</b><small>成功与已授权</small></div>
+    <div class="token-swatch"><span style="background:var(--amber)"></span><b>Warning</b><small>待审核与警告</small></div>
+    <div class="token-swatch"><span style="background:var(--red)"></span><b>Error</b><small>失败与已拒绝</small></div>
+  </div>
+  <h2 class="qa-sec">排版与间距</h2>
+  <div class="card typography-samples">
+    <p class="type-page-title">清晰的文件访问与安全管理</p>
+    <h3>区域标题 · 16–20px</h3>
+    <p>正文采用系统字体，兼顾中文可读性和中英文混排。文件名、账户信息与操作保持清晰层次。</p>
+    <p class="section-note">辅助信息 · 12–13px，数字采用等宽数字以便比较。</p>
+    <code>DT_score = 0.842 / P_eff = 0.521</code>
+    <p class="section-note">间距：4 / 8 / 12 / 16 / 24 / 32 / 48px。控件高度：42px。</p>
+  </div>
+  <h2 class="qa-sec">按钮与状态</h2>
+  <div class="qa-row">
+    <button class="btn-primary" type="button" onclick="toast('示例操作已完成','ok')">主要操作</button>
+    <button class="btn-secondary" type="button" onclick="toast('次要操作示例','ok')">次要操作</button>
+    <button class="btn-primary" type="button" disabled>不可用</button>
+    <button class="btn-primary" type="button" disabled><span class="spinner" aria-hidden="true"></span>处理中</button>
+    <button class="btn-block btn-sm" type="button" onclick="window.CAAC_UI.confirm('这是确认框示例，不会删除业务数据。')">删除操作示例</button>
+  </div>
+  <div class="qa-row"><span class="badge badge-active">已启用</span><span class="badge badge-pending">待审核</span><span class="badge badge-approved">已批准</span><span class="badge badge-blocked">已封禁</span><span class="badge badge-rejected">已拒绝</span><span class="badge badge-auto">自动采集</span></div>
+  <h2 class="qa-sec">表单控件</h2>
+  <div class="card">
+    <div class="profile-grid">
+      <div class="field"><label for="example-name">显示名称</label><input id="example-name" type="text" placeholder="输入名称"></div>
+      <div class="field"><label for="example-role">角色</label><select id="example-role"><option>员工</option><option>管理员</option></select></div>
+      <div class="field"><label for="example-number">最小信任值</label><input id="example-number" type="number" min="0" max="1" step="0.1" value="0.5"></div>
+      <div class="field"><label for="example-disabled">只读状态</label><input id="example-disabled" type="text" value="由管理员分配" disabled></div>
+      <div class="field full"><label for="example-file">上传文件</label><input id="example-file" type="file"></div>
+      <div class="field full"><label for="example-bio">简介</label><textarea id="example-bio" placeholder="输入说明"></textarea></div>
+    </div>
+  </div>
+  <h2 class="qa-sec">数据表格</h2>
+  <div class="card table-scroll"><table class="data-table"><caption class="section-note">展示数据示例</caption><thead><tr><th>账户</th><th>角色</th><th>信任值</th><th>状态</th><th>操作</th></tr></thead><tbody>
+    <tr><td>示例账户 A</td><td>高级员工</td><td>0.847</td><td><span class="badge badge-active">已启用</span></td><td><button class="btn-sm" type="button" onclick="toast('表格操作示例','ok')">查看</button></td></tr>
+    <tr><td>示例账户 B</td><td>员工</td><td>0.412</td><td><span class="badge badge-pending">待审核</span></td><td><button class="btn-sm btn-activate" type="button" onclick="toast('审批操作示例','ok')">批准</button></td></tr>
+  </tbody></table></div>
+  <h2 class="qa-sec">文件与风险检查</h2>
+  <div class="grid">
+    <div class="card">
+      <div class="card-hdr"><span class="card-title">文件选择组件</span><span class="badge">示例</span></div>
+      <div class="file-list-scroll">
+        <div class="file-list-item selected"><span class="file-icon"><svg class="file-type-icon" aria-hidden="true"><use href="/assets/file-icons.svg#icon-pdf"></use></svg></span><div class="file-info"><div class="file-name">example-report.pdf</div><div class="file-desc">文件描述和审批等级</div></div><span class="file-slevel">S3 机密</span></div>
+        <div class="file-list-item"><span class="file-icon"><svg class="file-type-icon" aria-hidden="true"><use href="/assets/file-icons.svg#icon-data"></use></svg></span><div class="file-info"><div class="file-name">example-data.csv</div><div class="file-desc">组件参考数据</div></div><span class="file-slevel">S2 内部</span></div>
+      </div>
+    </div>
+    <div class="card risk-inspector">
+      <div class="card-hdr"><span class="card-title">风险检查器</span><span class="badge">示例</span></div>
+      <div class="risk-grid"><div class="risk-metric"><div class="rk">主体信任值</div><div class="rv">0.847</div><div class="rh">T_sub</div></div><div class="risk-metric"><div class="rk">策略阈值</div><div class="rv">0.521</div><div class="rh">P_eff</div></div><div class="risk-metric"><div class="rk">风险余量</div><div class="rv">+0.321</div><div class="rh">DT − P_eff</div></div><div class="risk-metric"><div class="rk">传输等级</div><div class="rv">LOW</div><div class="rh">低风险</div></div></div>
+      <div class="risk-explainer">业务页面会从真实接口读取决策和评分；这里仅展示组件结构。</div>
+    </div>
+  </div>
+  <h2 class="qa-sec">反馈与页面状态</h2>
+  <div class="grid">
+    <div class="card"><div class="empty-state"><div class="empty-icon" aria-hidden="true">FILE</div><strong>尚未发起访问请求</strong><p>选择文件并申请访问，系统会自动采集环境上下文。</p></div></div>
+    <div class="card"><div class="data-error"><strong>数据加载失败</strong><p>检查连接后重试，已有数据在可用时保留。</p><button class="btn-secondary" type="button" onclick="toast('重试状态示例','ok')">重试</button></div></div>
+  </div>
+  <div class="card"><div class="card-hdr"><span class="card-title">请求日志</span><span class="badge">示例</span></div><div class="log-area"><div><span class="log-time">[09:22:14]</span> <span class="log-ok">请求完成</span></div><div><span class="log-time">[09:22:19]</span> <span class="log-warn">等待审核</span></div><div><span class="log-time">[09:22:21]</span> <span class="log-err">连接不可用，请重试</span></div></div></div>
+  <h2 class="qa-sec">说明与算法</h2>
+  <div class="algo-grid"><div class="algo-card"><h3>访问决策</h3><div class="formula-box"><div class="formula-line">DT(t) = (α · T_sub + β · CE) × Φ(B_freq)</div><div class="formula-line">PERMIT if R_sub ≥ S_level AND DT ≥ P_eff</div></div><p class="section-note">原有策略与计算继续由后端执行。</p></div><div class="algo-card"><h3>持续授权</h3><p class="section-note">网关按现有风险预算传输文件，并在会话期间持续评估上下文。</p><a class="btn-secondary" href="overview.html#algorithms">查看系统说明</a></div></div>
+</main>
+<script type="module" src="/src/entries/design-system.js"></script>
+</body>
+</html>

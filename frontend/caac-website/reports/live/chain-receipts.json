@@ -1,0 +1,47 @@
+[
+  {
+    "sessionId": "FF7F27A4",
+    "sessionHash": "c545ea52c0651ab918c7e96b0dbf9bfad7e860aa01c41f939f86ca7e612e4ccd",
+    "userHash": "07665e87068e7ea59f0601d5b61f90331d08f9bd81def860f4ca952394257462",
+    "fileId": "uitest_muz2m20t.txt",
+    "rgcaTier": "LOW-RISK",
+    "bytesDelivered": 66,
+    "wasRevoked": false,
+    "leakageBound": 159,
+    "budgetUsed": 0,
+    "budgetLimit": 153600,
+    "clusterRisk": 0,
+    "compliant": true,
+    "timestamp": "2026-10-08T05:03:10.224498690Z"
+  },
+  {
+    "sessionId": "CBEC660B",
+    "sessionHash": "9989aec1f20103590a1e6a33f861b9bcbc5d11a4c11e113d6106bc86fdd22526",
+    "userHash": "07665e87068e7ea59f0601d5b61f90331d08f9bd81def860f4ca952394257462",
+    "fileId": "uitest_muz2m20t.txt",
+    "rgcaTier": "LOW-RISK",
+    "bytesDelivered": 66,
+    "wasRevoked": false,
+    "leakageBound": 159,
+    "budgetUsed": 66,
+    "budgetLimit": 153600,
+    "clusterRisk": 0,
+    "compliant": true,
+    "timestamp": "2026-10-08T05:03:10.733006414Z"
+  },
+  {
+    "sessionId": "190ED53D",
+    "sessionHash": "e4bc713d747fda56a9947486b7f76b1b7c3948fa5c503d6bd868c48b393f3340",
+    "userHash": "9563126b712b8c34ed1f4e5142f884ea781a4b4744ac380e91c3ac6e0d909a1f",
+    "fileId": "uitest_muz2m20t_restricted.txt",
+    "rgcaTier": "MEDIUM-RISK",
+    "bytesDelivered": 0,
+    "wasRevoked": true,
+    "leakageBound": 65570,
+    "budgetUsed": 0,
+    "budgetLimit": 262144,
+    "clusterRisk": 1,
+    "compliant": true,
+    "timestamp": "2026-10-08T05:03:14.063608128Z"
+  }
+]

@@ -1,0 +1,150 @@
+{
+  "run": "uitest_muz2m20t",
+  "date": "2026-10-08T05:03:34.630Z",
+  "base": "http://127.0.0.1:5173",
+  "mode": "real services, no request interception",
+  "results": [
+    {
+      "name": "管理员真实登录、HttpOnly Cookie 与 CSRF",
+      "status": "passed",
+      "durationMs": 603,
+      "evidence": {
+        "authentication": "real cookie session",
+        "csrf": "issued",
+        "isAdmin": true
+      }
+    },
+    {
+      "name": "匿名访问拒绝、普通用户权限及 CSRF 防护",
+      "status": "passed",
+      "durationMs": 13,
+      "evidence": {
+        "anonymous": 401,
+        "missingCsrf": 403
+      }
+    },
+    {
+      "name": "真实注册两个独立测试账号",
+      "status": "passed",
+      "durationMs": 1432,
+      "evidence": {
+        "users": [
+          "uitest_muz2m20t_a",
+          "uitest_muz2m20t_b"
+        ],
+        "regularUserAdminEndpoint": 403
+      }
+    },
+    {
+      "name": "资料、个人介绍读写和数据持久化",
+      "status": "passed",
+      "durationMs": 34,
+      "evidence": {
+        "ownDataRoundtrip": true,
+        "crossUserAccess": 403
+      }
+    },
+    {
+      "name": "测试账号间消息发送、未读、已读和会话",
+      "status": "passed",
+      "durationMs": 29,
+      "evidence": {
+        "send": true,
+        "unread": "1 → 0",
+        "conversation": true
+      }
+    },
+    {
+      "name": "真实 TOTP 设置、确认、登录挑战和停用",
+      "status": "passed",
+      "durationMs": 719,
+      "evidence": {
+        "setup": true,
+        "challenge": 401,
+        "validTotpLogin": true,
+        "disabled": true
+      }
+    },
+    {
+      "name": "真实浏览器登录、上传到 IPFS 和管理员审批",
+      "status": "passed",
+      "durationMs": 2697,
+      "evidence": {
+        "fileId": "uitest_muz2m20t.txt",
+        "ipfs": "AES-GCM ciphertext verified; decrypted preview matches original",
+        "approval": "APPROVED",
+        "browserSearch": true
+      }
+    },
+    {
+      "name": "真实 SSE 连接和 FILE_ACCESS 授权事件",
+      "status": "passed",
+      "durationMs": 294,
+      "evidence": {
+        "event": "FILE_ACCESS",
+        "decision": "PERMIT",
+        "http": 200
+      }
+    },
+    {
+      "name": "Fabric 授权 PERMIT、真实流式内容和链上收据",
+      "status": "passed",
+      "durationMs": 2323,
+      "evidence": {
+        "permit": true,
+        "streamBytes": 66,
+        "onChainReceipt": "OK"
+      }
+    },
+    {
+      "name": "真实 Fabric 角色拒绝、会话撤销和撤销收据",
+      "status": "passed",
+      "durationMs": 3813,
+      "evidence": {
+        "roleDenied": 403,
+        "elevatedTestUserPermit": true,
+        "revoked": true,
+        "originalBytes": 131072,
+        "onChainReceipt": "OK",
+        "responseBytesIncludingTerminationNotice": 169,
+        "fileBytesDelivered": 0
+      }
+    },
+    {
+      "name": "真实用户数据下八页、四个视口及中英文切换",
+      "status": "passed",
+      "durationMs": 16989,
+      "evidence": {
+        "pages": 32,
+        "languageChecks": 64,
+        "browserErrors": []
+      }
+    },
+    {
+      "name": "真实密码修改、会话撤销和退出",
+      "status": "passed",
+      "durationMs": 927,
+      "evidence": {
+        "changedPasswordLogin": true,
+        "revokedSession": 401,
+        "logout": 401
+      }
+    },
+    {
+      "name": "仅清理本次创建的临时账号和文件",
+      "status": "passed",
+      "durationMs": 20,
+      "evidence": {
+        "filesDeleted": [
+          "uitest_muz2m20t.txt",
+          "uitest_muz2m20t_restricted.txt"
+        ],
+        "usersDeleted": [
+          "uitest_muz2m20t_a",
+          "uitest_muz2m20t_b"
+        ],
+        "immutableAuditRecords": "retained"
+      }
+    }
+  ]
+}

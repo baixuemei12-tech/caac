@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>情境自适应的人因数据使用控制系统 — 登录</title>
+</head>
+<body class="space-page auth-page">
+
+<a class="caac-skip" href="#caac-main">跳转至主要内容</a>
+<main class="auth-container" id="caac-main" role="main">
+  <section class="auth-rail" aria-label="情境自适应的人因数据使用控制系统">
+    <div class="logo-section">
+      <h1><span data-i18n="ui.brandContext">情境自适应的</span><span data-i18n="ui.brandSubject">人因数据使用控制系统</span></h1>
+      <p data-i18n="ui.authDescription">面向授权用户、可信设备与受保护文件，提供持续的数据使用控制。</p>
+    </div>
+    <div class="auth-signal-grid">
+      <div class="auth-signal"><span data-i18n="auth.gateway">Gateway</span><strong data-i18n="auth.gatewayDesc">Policy enforced</strong></div>
+      <div class="auth-signal"><span data-i18n="auth.oracle">Oracle</span><strong data-i18n="auth.oracleDesc">Chain verified</strong></div>
+      <div class="auth-signal"><span data-i18n="auth.storage">Storage</span><strong data-i18n="auth.storageDesc">IPFS sealed</strong></div>
+    </div>
+    <div class="auth-flow" aria-hidden="true">
+      <div class="auth-flow-row"><b>01</b><span data-i18n="auth.flow01">Authenticate</span><small data-i18n="auth.flow01Detail">BCrypt + CAPTCHA</small></div>
+      <div class="auth-flow-row"><b>02</b><span data-i18n="auth.flow02">Evaluate context</span><small data-i18n="auth.flow02Detail">device, network, trust</small></div>
+      <div class="auth-flow-row"><b>03</b><span data-i18n="auth.flow03">Stream approved files</span><small data-i18n="auth.flow03Detail">RGCA session monitor</small></div>
+    </div>
+  </section>
+
+  <section class="auth-panel" aria-label="Authentication forms">
+  <div class="auth-card">
+    <div class="tabs">
+      <div class="tab active" onclick="switchTab('login')" data-i18n="login.title">Login</div>
+      <div class="tab" onclick="switchTab('signup')" data-i18n="login.signup">Sign Up</div>
+    </div>
+
+    <div id="errorMsg" class="error-msg"></div>
+    <div id="successMsg" class="success-msg"></div>
+
+    <!-- LOGIN -->
+    <div id="loginForm">
+      <div class="form-group">
+        <label data-i18n="login.username">Username</label>
+        <input type="text" id="login-user" data-i18n-placeholder="login.placeholder.user" placeholder="Enter username" autocomplete="username">
+      </div>
+      <div class="form-group">
+        <label data-i18n="login.password">Password</label>
+        <input type="password" id="login-pass" data-i18n-placeholder="login.placeholder.pass" placeholder="Enter password" autocomplete="current-password">
+      </div>
+      <!-- CAPTCHA appears after failed attempts (loaded dynamically) -->
+      <div id="loginCaptchaRow" class="captcha-row" style="display:none"></div>
+      <button class="btn-primary" id="btnLogin" onclick="doLogin()" data-i18n="login.btnLogin">Login</button>
+      <div style="text-align:center">
+        <a class="auth-link" href="#" onclick="document.getElementById('resetSection').style.display=document.getElementById('resetSection').style.display==='none'?'block':'none';return false" data-i18n="login.resetPassword">Reset password with admin code</a>
+      </div>
+    </div>
+
+    <!-- 2FA TOTP STEP (appears when server requires it) -->
+    <div id="totpStep" class="totp-step">
+      <div class="step-mark" data-i18n="ui.twoFactorMark">双</div>
+      <div class="totp-label" data-i18n="login.totpTitle">Two-Factor Authentication</div>
+      <div class="totp-desc" data-i18n="login.totpDesc">Enter the 6-digit code from your authenticator app</div>
+      <div class="form-group">
+        <input type="text" id="totp-input" class="totp-input" placeholder="000000" maxlength="6"
+          oninput="this.value=this.value.replace(/\D/g,'')" autocomplete="one-time-code">
+      </div>
+      <button class="btn-primary" id="btnTotpSubmit" onclick="submitTotp()" data-i18n="login.totpVerify">Verify</button>
+      <div>
+        <a class="back-link" onclick="cancelTotp()" data-i18n="login.totpBack">← Back to login</a>
+      </div>
+    </div>
+
+    <!-- SIGNUP -->
+    <div id="signupForm" style="display:none">
+      <div class="form-group">
+        <label data-i18n="login.displayName">Display name</label>
+        <input type="text" id="signup-name" data-i18n-placeholder="login.placeholder.displayName" placeholder="Your full name">
+      </div>
+      <div class="form-group">
+        <label data-i18n="login.username">Username</label>
+        <input type="text" id="signup-user" data-i18n-placeholder="login.placeholder.signupUser" placeholder="Choose a username" autocomplete="username">
+      </div>
+      <div class="form-group">
+        <label data-i18n="login.password">Password</label>
+        <input type="password" id="signup-pass" data-i18n-placeholder="login.placeholder.signupPass" placeholder="At least 8 chars, mixed types" autocomplete="new-password">
+      </div>
+      <div class="password-rules" id="passwordRules" aria-live="polite">
+        <span data-rule="length" data-i18n="pwd.ruleLength">8 or more characters</span>
+        <span data-rule="mix" data-i18n="pwd.ruleMix">uppercase, lowercase, number, and symbol</span>
+      </div>
+      <div class="form-group">
+        <label data-i18n="login.confirmPassword">Confirm password</label>
+        <input type="password" id="signup-pass2" data-i18n-placeholder="login.placeholder.confirmPass" placeholder="Repeat password" autocomplete="new-password">
+      </div>
+      <div class="form-group">
+        <label>Email <span style="color:var(--text3)" data-i18n="login.emailRequired">(required)</span></label>
+        <input type="email" id="signup-email" placeholder="user@example.com">
+      </div>
+      <div class="form-group">
+        <label>Phone <span style="color:var(--text3)" data-i18n="login.phoneOptional">(optional)</span></label>
+        <input type="tel" id="signup-phone" placeholder="+86 138-xxxx-xxxx">
+      </div>
+      <!-- CAPTCHA (loaded dynamically when backend requires it) -->
+      <div id="signupCaptchaRow" class="captcha-row" style="display:none"></div>
+      <button class="btn-primary" id="btnSignup" onclick="doSignup()" data-i18n="login.btnCreate">Create Account</button>
+    </div>
+
+    <!-- VERIFICATION STEP (appears after signup) -->
+    <div id="verifyStep" class="verify-step">
+      <!-- Email verification pending -->
+      <div id="verifyEmail" style="display:none;text-align:center">
+        <div class="step-mark">@</div>
+        <div style="font-weight:500" data-i18n="login.verifyEmailTitle">Check your email</div>
+        <div style="color:var(--text2);line-height:1.6" id="emailVerifyMsg" data-i18n="login.verifyEmailMsg">
+          We sent a verification link to your email.
+          Click the link to verify your account.
+        </div>
+        <button class="resend-btn" id="btnResendEmail" onclick="resendVerification('email')" data-i18n="login.resendEmail">Resend email</button>
+      </div>
+
+      <!-- Phone OTP verification (hidden when disabled by backend config) -->
+      <div id="verifyPhone" style="display:none;text-align:center">
+        <div class="step-mark" data-i18n="ui.codeMark">码</div>
+        <div style="font-weight:500" data-i18n="login.enterCode">Enter verification code</div>
+        <div style="color:var(--text2);line-height:1.6" id="phoneVerifyMsg" data-i18n="login.phoneCodeMsg">
+          We sent a 6-digit code to your phone.
+        </div>
+        <div class="form-group">
+          <input type="text" id="otp-input" class="otp-input" placeholder="000000" maxlength="6"
+            oninput="this.value=this.value.replace(/\D/g,'')" autocomplete="one-time-code">
+        </div>
+        <button class="btn-primary" id="btnVerifyOtp" onclick="submitOtp()" data-i18n="login.btnVerify">Verify</button>
+        <div >
+          <button class="resend-btn" id="btnResendPhone" onclick="resendVerification('phone')" data-i18n="login.resendCode">Resend code</button>
+        </div>
+      </div>
+
+      <div id="verifyApproval" style="display:none;text-align:center">
+        <div class="step-mark" data-i18n="ui.approvalMark">审</div>
+        <div style="font-weight:500" data-i18n="login.waitingApproval">Waiting for admin approval</div>
+        <div style="color:var(--text2);line-height:1.6" id="approvalVerifyMsg" data-i18n="login.approvalMsg">
+          Your request is visible in the admin panel. You can log in after approval.
+        </div>
+      </div>
+
+      <div style="text-align:center">
+        <a class="auth-link" href="#" onclick="switchTab('login');return false" data-i18n="login.backToLogin">Back to login</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Password Reset with Code (hidden by default, toggled from login form) -->
+  <div id="resetSection" class="auth-card" style="display:none">
+    <div style="font-weight:500;text-align:center" data-i18n="login.resetSectionTitle">Reset password with code</div>
+    <div style="color:var(--text3);text-align:center" data-i18n="login.resetSectionDesc">
+      Got a reset code from admin? Enter it here.
+    </div>
+    <div id="resetError" class="error-msg"></div>
+    <div id="resetSuccess" class="success-msg"></div>
+    <div class="form-group">
+      <label data-i18n="login.username">Username</label>
+      <input type="text" id="reset-username" data-i18n-placeholder="login.placeholder.user" placeholder="Your username">
+    </div>
+    <div class="form-group">
+      <label data-i18n="login.resetCode">Reset code</label>
+      <input type="text" id="reset-code" data-i18n-placeholder="login.resetCodePlaceholder" placeholder="8-character code from admin" maxlength="8" >
+    </div>
+    <div class="form-group">
+      <label data-i18n="login.resetNewPass">New password</label>
+      <input type="password" id="reset-newpw" data-i18n-placeholder="login.placeholder.signupPass" placeholder="At least 8 chars, mixed types">
+    </div>
+    <button class="btn-primary" style="background:var(--amber)" onclick="doResetWithCode()" data-i18n="login.resetBtn">Set new password</button>
+  </div>
+
+  <div class="info-box">
+    <p data-i18n="auth.info">Your context is collected automatically when you access files.<br>
+    Role and trust level are managed by the system administrator.</p>
+  </div>
+
+  </section>
+</main>
+
+<script type="module" src="/src/entries/login.js"></script>
+</body>
+</html>
